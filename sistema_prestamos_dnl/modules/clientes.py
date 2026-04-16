@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from database.database_manager import DatabaseManager
+from tkinter import messagebox
 
 class ClientesFrame:
     def __init__(self, parent):
@@ -125,7 +126,7 @@ class ClientesFrame:
         
         # Validar campos requeridos
         if not datos['nombre'] or not datos['identificacion']:
-            ctk.CTkMessagebox.show_error("Error", "Nombre e identificación son requeridos")
+            messagebox.showerror("Error", "Nombre e identificación son requeridos")
             return
         
         # Verificar si ya existe
@@ -135,7 +136,7 @@ class ClientesFrame:
         )
         
         if existe:
-            ctk.CTkMessagebox.show_error("Error", "Ya existe un cliente con esta identificación")
+            messagebox.showerror("Error", "Ya existe un cliente con esta identificación")
             return
         
         # Insertar cliente
@@ -156,11 +157,11 @@ class ClientesFrame:
         ))
         
         if resultado:
-            ctk.CTkMessagebox.show_info("Éxito", "Cliente registrado correctamente")
+            messagebox.showinfo("Éxito", "Cliente registrado correctamente")
             self.limpiar_formulario()
             self.cargar_clientes()
         else:
-            ctk.CTkMessagebox.show_error("Error", "Error al guardar el cliente")
+            messagebox.showerror("Error", "Error al guardar el cliente")
     
     def limpiar_formulario(self):
         """Limpiar campos del formulario"""
